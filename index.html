@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheat Sheet Smt.6 — Sistem Pembangkit Energi Listrik</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+/* ===================== VARIABLES ===================== */
+:root {
+  --bg: #0d1117;
+  --bg2: #161b22;
+  --bg3: #21262d;
+  --border: rgba(255,255,255,0.08);
+  --text: #e6edf3;
+  --text2: rgba(230,237,243,0.65);
+  --text3: rgba(230,237,243,0.35);
+  --solar: #f5a623;
+  --solar2: #ff6b35;
+  --wind: #00d4ff;
+  --wind2: #0066ff;
+  --water: #00e5ff;
+  --steam: #ff4757;
+  --geo: #ff6348;
+  --grid: #2ed573;
+  --econ: #a29bfe;
+  --accent: #f5a623;
+  --mono: 'JetBrains Mono', monospace;
+  --radius: 12px;
+  --r-sm: 8px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.light-mode {
+  --bg: #f0f4f8;
+  --bg2: #ffffff;
+  --bg3: #e8edf4;
+  --border: rgba(0,0,0,0.10);
+  --text: #1a2332;
+  --text2: rgba(26,35,50,0.65);
+  --text3: rgba(26,35,50,0.35);
+  --shadow: 0 4px 24px rgba(0,0,0,0.10);
+}
+
+/* ===================== RESET ===================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:15px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* ===================== PRINT STYLES ===================== */
+@media print {
+  .no-print,.navbar,.fab-group,.sidebar-nav,.hero-section{display:none!important}
+  .main-content{margin:0!important;padding:0!important}
+  .section-panel{break-inside:avoid;page-break-inside:avoid;margin-bottom:20px}
+  .study-card{break-inside:avoid}
+  body{background:#fff!important;color:#000!important;font-size:11pt}
+  .tab-content:not(.active){display:block!important}
+  .formula-block{border:1px solid #ccc!important;background:#f9f9f9!important}
+  .badge,.section-tag{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2,h3{color:#000!important}
+  .topic-card{border:1px solid #ddd!important;background:#fff!important}
+}
+
+/* ===================== LAYOUT ===================== */
+.app-wrap{display:flex;min-height:100vh}
+.sidebar{width:240px;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:200;transition:.3s}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.main{flex:1;margin-left:240px;min-height:100vh}
+@media(max-width:900px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}}
+
+/* ===================== SIDEBAR ===================== */
+.sidebar-logo{padding:20px 16px 12px;border-bottom:1px solid var(--border)}
+.sidebar-logo-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;background:linear-gradient(135deg,var(--solar),var(--solar2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sidebar-logo-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.sidebar-nav{padding:12px 8px}
+.nav-section-label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px;padding:8px 8px 4px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--r-sm);font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;transition:.2s;margin-bottom:2px}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:rgba(245,166,35,0.12);color:var(--solar);border-left:2px solid var(--solar)}
+.nav-icon{font-size:14px;width:20px;text-align:center}
+
+/* ===================== TOPBAR ===================== */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(13,17,23,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.light-mode .topbar{background:rgba(240,244,248,0.92)}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.topbar-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:var(--text)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.btn-top{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--r-sm);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:.2s;font-family:inherit}
+.btn-export{background:linear-gradient(135deg,var(--solar),var(--solar2));color:#000}
+.btn-export:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(245,166,35,0.3)}
+.btn-print{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
+.btn-print:hover{background:var(--bg2)}
+.btn-mode{background:var(--bg3);color:var(--text);border:1px solid var(--border);padding:7px 10px}
+.btn-mode:hover{background:var(--bg2)}
+
+/* ===================== HERO ===================== */
+.hero-section{background:linear-gradient(135deg,#0d1117 0%,#161b22 50%,#0d1117 100%);position:relative;overflow:hidden;padding:48px 32px 40px;border-bottom:1px solid var(--border)}
+.hero-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(245,166,35,0.08),transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(0,212,255,0.05),transparent 50%)}
+.hero-content{position:relative;max-width:900px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.25);font-size:11px;font-weight:600;color:var(--solar);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,4vw,40px);font-weight:800;line-height:1.15;margin-bottom:10px;letter-spacing:-0.5px}
+.hero-title span{background:linear-gradient(135deg,var(--solar),var(--solar2),var(--wind));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:14px;color:var(--text2);max-width:600px;margin-bottom:20px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid;cursor:pointer;transition:.2s}
+.chip:hover{transform:translateY(-1px)}
+.chip-solar{border-color:rgba(245,166,35,0.4);color:var(--solar);background:rgba(245,166,35,0.08)}
+.chip-wind{border-color:rgba(0,212,255,0.4);color:var(--wind);background:rgba(0,212,255,0.08)}
+.chip-water{border-color:rgba(0,229,255,0.4);color:var(--water);background:rgba(0,229,255,0.08)}
+.chip-steam{border-color:rgba(255,71,87,0.4);color:var(--steam);background:rgba(255,71,87,0.08)}
+.chip-geo{border-color:rgba(255,99,72,0.4);color:var(--geo);background:rgba(255,99,72,0.08)}
+.chip-grid{border-color:rgba(46,213,115,0.4);color:var(--grid);background:rgba(46,213,115,0.08)}
+.chip-econ{border-color:rgba(162,155,254,0.4);color:var(--econ);background:rgba(162,155,254,0.08)}
+
+/* ===================== MAIN CONTENT ===================== */
+.content{padding:24px 28px;max-width:1100px}
+
+/* ===================== SECTION ===================== */
+.section-panel{background:var(--bg2);border:1px solid var(--border);border-radius:16px;margin-bottom:24px;overflow:hidden;scroll-margin-top:70px}
+.section-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.section-icon{width:36px;height:36px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.section-title-wrap{}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;line-height:1.2}
+.section-sub{font-size:12px;color:var(--text3);margin-top:2px}
+.section-body{padding:20px}
+.section-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:2px 8px;border-radius:20px;margin-left:auto}
+
+/* Colors per topic */
+.s-pltu .section-icon{background:rgba(255,71,87,0.12)}
+.s-pltu .section-title{color:var(--steam)}
+.s-pltu .section-tag{background:rgba(255,71,87,0.12);color:var(--steam)}
+.s-pltg .section-icon{background:rgba(255,99,72,0.12)}
+.s-pltg .section-title{color:var(--geo)}
+.s-pltg .section-tag{background:rgba(255,99,72,0.12);color:var(--geo)}
+.s-plta .section-icon{background:rgba(0,229,255,0.10)}
+.s-plta .section-title{color:var(--water)}
+.s-plta .section-tag{background:rgba(0,229,255,0.10);color:var(--water)}
+.s-plts .section-icon{background:rgba(245,166,35,0.12)}
+.s-plts .section-title{color:var(--solar)}
+.s-plts .section-tag{background:rgba(245,166,35,0.12);color:var(--solar)}
+.s-pltb .section-icon{background:rgba(0,212,255,0.10)}
+.s-pltb .section-title{color:var(--wind)}
+.s-pltb .section-tag{background:rgba(0,212,255,0.10);color:var(--wind)}
+.s-pltp .section-icon{background:rgba(255,150,60,0.12)}
+.s-pltp .section-title{color:#ff9c3a}
+.s-pltp .section-tag{background:rgba(255,150,60,0.12);color:#ff9c3a}
+.s-grid .section-icon{background:rgba(46,213,115,0.10)}
+.s-grid .section-title{color:var(--grid)}
+.s-grid .section-tag{background:rgba(46,213,115,0.10);color:var(--grid)}
+.s-econ .section-icon{background:rgba(162,155,254,0.12)}
+.s-econ .section-title{color:var(--econ)}
+.s-econ .section-tag{background:rgba(162,155,254,0.12);color:var(--econ)}
+.s-study .section-icon{background:rgba(46,213,115,0.10)}
+.s-study .section-title{color:var(--grid)}
+.s-study .section-tag{background:rgba(46,213,115,0.12);color:var(--grid)}
+
+/* ===================== TOPIC GRID ===================== */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.topic-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:.2s}
+.topic-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.tc-head{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px;color:var(--text3)}
+
+/* ===================== FORMULA BLOCKS ===================== */
+.formula-block{background:rgba(0,0,0,0.35);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px 16px;margin:10px 0;font-family:var(--mono);font-size:13px;position:relative}
+.light-mode .formula-block{background:rgba(0,0,0,0.05)}
+.formula-main{font-size:15px;font-weight:600;color:var(--solar);margin-bottom:8px}
+.formula-vars{font-size:12px;color:var(--text2);line-height:1.8}
+.formula-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:6px}
+
+/* ===================== TABLES ===================== */
+.cs-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.cs-table th{background:var(--bg3);padding:8px 12px;text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text2);border-bottom:1px solid var(--border)}
+.cs-table td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-table tr:hover td{background:rgba(255,255,255,0.02)}
+.cs-table td.highlight{color:var(--solar);font-weight:600}
+.cs-table td.green{color:var(--grid);font-weight:600}
+.cs-table td.blue{color:var(--wind);font-weight:600}
+
+/* ===================== BADGES ===================== */
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-solar{background:rgba(245,166,35,0.15);color:var(--solar)}
+.badge-wind{background:rgba(0,212,255,0.12);color:var(--wind)}
+.badge-green{background:rgba(46,213,115,0.12);color:var(--grid)}
+.badge-red{background:rgba(255,71,87,0.12);color:var(--steam)}
+.badge-purple{background:rgba(162,155,254,0.12);color:var(--econ)}
+
+/* ===================== STUDY CASE CARDS ===================== */
+.study-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.study-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.study-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.study-num-solar{background:rgba(245,166,35,0.15);color:var(--solar)}
+.study-num-wind{background:rgba(0,212,255,0.12);color:var(--wind)}
+.study-num-water{background:rgba(0,229,255,0.10);color:var(--water)}
+.study-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;margin-bottom:3px}
+.study-meta{font-size:12px;color:var(--text3)}
+.study-given{background:rgba(0,0,0,0.2);border-radius:var(--r-sm);padding:12px;margin-bottom:14px;border-left:3px solid var(--solar)}
+.study-given-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:6px}
+.study-steps{display:flex;flex-direction:column;gap:10px}
+.step{background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px}
+.step-num{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.step-formula{font-family:var(--mono);font-size:13px;color:var(--text);margin:4px 0}
+.step-calc{font-family:var(--mono);font-size:12px;color:var(--text2)}
+.step-result{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--solar);margin-top:4px}
+.step-result.green{color:var(--grid)}
+.step-result.blue{color:var(--wind)}
+.answer-box{background:rgba(245,166,35,0.07);border:1px solid rgba(245,166,35,0.2);border-radius:var(--r-sm);padding:12px 14px;margin-top:12px}
+.answer-box.green{background:rgba(46,213,115,0.07);border-color:rgba(46,213,115,0.2)}
+.answer-box.blue{background:rgba(0,212,255,0.07);border-color:rgba(0,212,255,0.2)}
+.answer-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:6px}
+.answer-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.answer-item{text-align:center}
+.answer-val{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--solar)}
+.answer-val.green{color:var(--grid)}
+.answer-val.blue{color:var(--wind)}
+.answer-key{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* ===================== FLOW DIAGRAM ===================== */
+.flow-diagram{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:12px 0}
+.flow-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:8px 12px;font-size:12px;font-weight:500;text-align:center;min-width:80px}
+.flow-arrow{color:var(--text3);font-size:18px;padding:0 6px;flex-shrink:0}
+.flow-note{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* ===================== FORMULA QUICK REF ===================== */
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px}
+.fq-card{background:var(--bg3);border-radius:var(--r-sm);padding:14px;border:1px solid var(--border)}
+.fq-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-bottom:8px}
+.fq-formula{font-family:var(--mono);font-size:14px;font-weight:600;padding:8px;background:rgba(0,0,0,0.2);border-radius:6px;text-align:center}
+.light-mode .fq-formula{background:rgba(0,0,0,0.06)}
+
+/* ===================== CHART CONTAINER ===================== */
+.chart-wrap{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:12px 0}
+.chart-title{font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text2)}
+
+/* ===================== INFO GRID ===================== */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0}
+.info-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px;text-align:center}
+.info-val{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:2px}
+.info-key{font-size:11px;color:var(--text3)}
+
+/* ===================== MISC ===================== */
+h4{font-size:13px;font-weight:700;color:var(--text2);margin:16px 0 8px;text-transform:uppercase;letter-spacing:0.5px}
+h4:first-child{margin-top:0}
+.divider{height:1px;background:var(--border);margin:16px 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:700px){.two-col,.three-col{grid-template-columns:1fr}}
+.note-box{background:rgba(46,213,115,0.06);border:1px solid rgba(46,213,115,0.18);border-radius:var(--r-sm);padding:10px 14px;font-size:13px;color:var(--text2);margin:10px 0}
+.note-box.warn{background:rgba(245,166,35,0.06);border-color:rgba(245,166,35,0.2)}
+.note-box.info{background:rgba(0,212,255,0.06);border-color:rgba(0,212,255,0.2)}
+.note-box strong{color:var(--grid)}
+.note-box.warn strong{color:var(--solar)}
+.note-box.info strong{color:var(--wind)}
+p{font-size:13px;color:var(--text2);margin-bottom:8px}
+ul{padding-left:20px;margin:6px 0}
+li{font-size:13px;color:var(--text2);margin-bottom:3px}
+strong{color:var(--text)}
+
+/* ===================== FAB ===================== */
+.fab-group{position:fixed;bottom:24px;right:24px;display:flex;flex-direction:column;gap:10px;z-index:300}
+.fab{width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:.2s;box-shadow:0 4px 16px rgba(0,0,0,0.3)}
+.fab-main{background:linear-gradient(135deg,var(--solar),var(--solar2));color:#000;width:52px;height:52px;font-size:20px}
+.fab:hover{transform:scale(1.08)}
+.fab-tooltip{position:absolute;right:60px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;top:50%;transform:translateY(-50%)}
+.fab:hover .fab-tooltip{opacity:1}
+
+/* ===================== COPY BTN ===================== */
+.formula-block{position:relative}
+.copy-btn{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:5px;border:1px solid var(--border);background:var(--bg3);color:var(--text3);font-size:10px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit;letter-spacing:0.5px;text-transform:uppercase}
+.copy-btn:hover{background:var(--solar);color:#000;border-color:var(--solar)}
+.copy-btn.copied{background:var(--grid);color:#000;border-color:var(--grid)}
+
+/* ===================== GLOSSARY ===================== */
+.glossary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:10px}
+.gloss-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px}
+.gloss-term{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--solar);margin-bottom:3px}
+.gloss-def{font-size:12px;color:var(--text2);line-height:1.6}
+.gloss-tag{font-size:10px;color:var(--text3);margin-top:4px}
+
+/* ===================== CARA MENULIS ===================== */
+.menulis-step{display:flex;gap:14px;padding:14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);margin-bottom:10px;align-items:flex-start}
+.menulis-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--solar),var(--solar2));color:#000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.menulis-body{flex:1}
+.menulis-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px}
+.menulis-ex{font-family:var(--mono);font-size:11px;background:rgba(0,0,0,0.25);border-radius:4px;padding:6px 10px;color:var(--solar);margin-top:6px;white-space:pre-wrap;line-height:1.7}
+.light-mode .menulis-ex{background:rgba(0,0,0,0.07)}
+
+/* ===================== SECTION SPACING ===================== */
+.section-body > h4:first-child{margin-top:0}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-title">⚡ CheatSheet Smt.6</div>
+    <div class="sidebar-logo-sub">Sistem Pembangkit Energi Listrik</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Navigasi</div>
+    <div class="nav-item active" onclick="scrollTo('intro')"><span class="nav-icon">🏠</span>Pengantar</div>
+    <div class="nav-item" onclick="scrollTo('pltu')"><span class="nav-icon">🔥</span>PLTU — Tenaga Uap</div>
+    <div class="nav-item" onclick="scrollTo('pltg')"><span class="nav-icon">💨</span>PLTG / PLTGU</div>
+    <div class="nav-item" onclick="scrollTo('plta')"><span class="nav-icon">💧</span>PLTA — Tenaga Air</div>
+    <div class="nav-item" onclick="scrollTo('plts')"><span class="nav-icon">☀️</span>PLTS — Tenaga Surya</div>
+    <div class="nav-item" onclick="scrollTo('pltb')"><span class="nav-icon">🌀</span>PLTB — Tenaga Bayu</div>
+    <div class="nav-item" onclick="scrollTo('pltp')"><span class="nav-icon">🌋</span>PLTP — Panas Bumi</div>
+    <div class="nav-item" onclick="scrollTo('grid')"><span class="nav-icon">🔌</span>Sistem Grid</div>
+    <div class="nav-item" onclick="scrollTo('econ')"><span class="nav-icon">💰</span>Analisis Ekonomi</div>
+    <div class="nav-section-label">Studi Kasus</div>
+    <div class="nav-item" onclick="scrollTo('sc-plts')"><span class="nav-icon">🧮</span>SC: PLTS 100 kWp</div>
+    <div class="nav-item" onclick="scrollTo('sc-pltb')"><span class="nav-icon">🧮</span>SC: PLTB 2 MW</div>
+    <div class="nav-item" onclick="scrollTo('sc-plta')"><span class="nav-icon">🧮</span>SC: PLTA Mikro</div>
+    <div class="nav-item" onclick="scrollTo('sc-econ')"><span class="nav-icon">🧮</span>SC: LCOE & NPV</div>
+    <div class="nav-section-label">Referensi</div>
+    <div class="nav-item" onclick="scrollTo('quickref')"><span class="nav-icon">📌</span>Quick Reference</div>
+    <div class="nav-item" onclick="scrollTo('compare')"><span class="nav-icon">📊</span>Perbandingan</div>
+    <div class="nav-item" onclick="scrollTo('pltb-chart')"><span class="nav-icon">📈</span>Kurva Daya PLTB</div>
+    <div class="nav-item" onclick="scrollTo('cara-menulis')"><span class="nav-icon">✏️</span>Cara Menulis Catatan</div>
+    <div class="nav-item" onclick="scrollTo('glossary')"><span class="nav-icon">📖</span>Glossary Istilah</div>
+  </nav>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- TOPBAR -->
+<div class="topbar no-print">
+  <div class="topbar-left">
+    <span style="font-size:20px;cursor:pointer" onclick="toggleSidebar()">☰</span>
+    <span class="topbar-title">Cheat Sheet Semester 6 — Pembangkit Listrik</span>
+  </div>
+  <div class="topbar-right">
+    <button class="btn-top btn-mode" onclick="toggleMode()" title="Toggle tema">🌙</button>
+    <button class="btn-top btn-print" onclick="window.print()">🖨️ Print</button>
+    <button class="btn-top btn-export" onclick="exportPDF()">⬇️ Export PDF</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero-section" id="intro">
+  <div class="hero-content">
+    <div class="hero-badge">📚 Semester 6 · Teknik Energi Listrik</div>
+    <h1 class="hero-title">Sistem <span>Pembangkit</span><br>Energi Listrik</h1>
+    <p class="hero-sub">Rumus lengkap, diagram, studi kasus, dan quick reference untuk UTS/UAS dan Studi Kasus (bobot 55%)</p>
+    <div class="hero-chips">
+      <span class="chip chip-steam" onclick="scrollTo('pltu')">🔥 PLTU</span>
+      <span class="chip chip-geo" onclick="scrollTo('pltg')">💨 PLTG/PLTGU</span>
+      <span class="chip chip-water" onclick="scrollTo('plta')">💧 PLTA</span>
+      <span class="chip chip-solar" onclick="scrollTo('plts')">☀️ PLTS</span>
+      <span class="chip chip-wind" onclick="scrollTo('pltb')">🌀 PLTB</span>
+      <span class="chip chip-geo" onclick="scrollTo('pltp')">🌋 PLTP</span>
+      <span class="chip chip-grid" onclick="scrollTo('grid')">🔌 Grid</span>
+      <span class="chip chip-econ" onclick="scrollTo('econ')">💰 Ekonomi</span>
+    </div>
+  </div>
+</div>
+
+<div class="content" id="printArea">
+
+<!-- ══════════ PENILAIAN ══════════ -->
+<div class="section-panel">
+  <div class="section-header">
+    <div class="section-icon">🎯</div>
+    <div class="section-title-wrap">
+      <div class="section-title" style="color:var(--text)">Sistem Penilaian & Informasi Kuliah</div>
+      <div class="section-sub">Pertemuan-1 · 9/2/26</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="info-grid">
+      <div class="info-card"><div class="info-val" style="color:var(--econ)">55%</div><div class="info-key">Studi Kasus ⭐ Terbesar</div></div>
+      <div class="info-card"><div class="info-val" style="color:var(--wind)">20%</div><div class="info-key">UAS</div></div>
+      <div class="info-card"><div class="info-val" style="color:var(--solar)">10%</div><div class="info-key">UTS</div></div>
+      <div class="info-card"><div class="info-val" style="color:var(--grid)">10%</div><div class="info-key">Tugas</div></div>
+      <div class="info-card"><div class="info-val" style="color:var(--text2)">5%</div><div class="info-key">Kehadiran / Quiz</div></div>
+    </div>
+    <div class="note-box warn">⚠️ <strong>Perizinan:</strong> alpha maks. 4×, izin tanpa surat maks. 2×</div>
+  </div>
+</div>
+
+<!-- ══════════ PLTU ══════════ -->
+<div class="section-panel s-pltu" id="pltu">
+  <div class="section-header">
+    <div class="section-icon">🔥</div>
+    <div class="section-title-wrap">
+      <div class="section-title">PLTU — Pembangkit Listrik Tenaga Uap</div>
+      <div class="section-sub">Siklus Rankine · Boiler → Turbin → Kondenser → Pompa</div>
+    </div>
+    <span class="section-tag">Konvensional</span>
+  </div>
+  <div class="section-body">
+    <h4>Alur Siklus Rankine</h4>
+    <div class="flow-diagram">
+      <div class="flow-box" style="border-color:rgba(255,71,87,0.4)">🔥 Boiler<div class="flow-note">Q_in masuk</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">⚙️ Turbin<div class="flow-note">W_turbin keluar</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">❄️ Kondenser<div class="flow-note">Q_out buang</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">💧 Pompa<div class="flow-note">W_pompa masuk</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box" style="border-color:rgba(255,71,87,0.4)">🔥 Boiler</div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="formula-block">
+          <div class="formula-label">Efisiensi Termal Rankine</div>
+          <div class="formula-main">η = W_net / Q_in</div>
+          <div class="formula-vars">
+W_net = W_turbin − W_pompa<br>
+W_net = (h₁−h₂) − (h₄−h₃)<br>
+Q_in  = h₁ − h₄
+          </div>
+        </div>
+        <div class="note-box info">h₁=uap masuk turbin · h₂=uap keluar turbin · h₃=cair masuk pompa · h₄=cair keluar pompa</div>
+      </div>
+      <div>
+        <h4>Parameter Operasi Tipikal</h4>
+        <table class="cs-table">
+          <tr><th>Parameter</th><th>Nilai</th></tr>
+          <tr><td>Tekanan uap</td><td class="highlight">120–250 bar</td></tr>
+          <tr><td>Temperatur uap</td><td class="highlight">500–600°C</td></tr>
+          <tr><td>Efisiensi termal</td><td class="highlight">33–45%</td></tr>
+          <tr><td>Efisiensi turbin</td><td>85–92%</td></tr>
+          <tr><td>Kapasitas unit Indonesia</td><td>500–2.000 MW</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PLTG ══════════ -->
+<div class="section-panel s-pltg" id="pltg">
+  <div class="section-header">
+    <div class="section-icon">💨</div>
+    <div class="section-title-wrap">
+      <div class="section-title">PLTG & PLTGU — Gas & Combined Cycle</div>
+      <div class="section-sub">Siklus Brayton · Open/Closed Cycle · Combined Cycle (CCGT)</div>
+    </div>
+    <span class="section-tag">Konvensional</span>
+  </div>
+  <div class="section-body">
+    <div class="two-col">
+      <div>
+        <h4>Siklus Brayton (PLTG)</h4>
+        <div class="flow-diagram" style="flex-wrap:wrap">
+          <div class="flow-box">💨 Udara</div><div class="flow-arrow">→</div>
+          <div class="flow-box">🔧 Kompresor</div><div class="flow-arrow">→</div>
+          <div class="flow-box" style="border-color:rgba(255,99,72,0.4)">🔥 Ruang Bakar</div><div class="flow-arrow">→</div>
+          <div class="flow-box">⚙️ Turbin Gas</div><div class="flow-arrow">→</div>
+          <div class="flow-box">🌬️ Exhaust</div>
+        </div>
+        <div class="formula-block">
+          <div class="formula-label">Efisiensi Brayton Ideal</div>
+          <div class="formula-main">η = 1 − 1/r_p^((γ−1)/γ)</div>
+          <div class="formula-vars">
+r_p = rasio tekanan (P₂/P₁)<br>
+γ   = 1.4 (udara ideal)<br>
+Efisiensi praktis PLTG: 25–35%
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4>Combined Cycle (PLTGU)</h4>
+        <div class="flow-diagram" style="flex-direction:column;align-items:flex-start;gap:6px">
+          <div style="display:flex;align-items:center;gap:0">
+            <div class="flow-box" style="border-color:rgba(255,99,72,0.3)">⚙️ Gas Turbine</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box">⚡ Gen 1</div>
+          </div>
+          <div style="margin-left:20px;color:var(--text3);font-size:12px">↓ Gas panas buang</div>
+          <div style="display:flex;align-items:center;gap:0;margin-left:16px">
+            <div class="flow-box">🔄 HRSG</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box">⚙️ Steam Turbine</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box">⚡ Gen 2</div>
+          </div>
+        </div>
+        <div class="formula-block">
+          <div class="formula-label">Efisiensi Combined Cycle</div>
+          <div class="formula-main">η_cc = η_GT + η_ST(1−η_GT)</div>
+          <div class="formula-vars">Efisiensi PLTGU: <strong style="color:var(--geo)">55–62%</strong></div>
+        </div>
+        <div class="note-box">✅ <strong>HRSG</strong> = Heat Recovery Steam Generator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PLTA ══════════ -->
+<div class="section-panel s-plta" id="plta">
+  <div class="section-header">
+    <div class="section-icon">💧</div>
+    <div class="section-title-wrap">
+      <div class="section-title">PLTA — Pembangkit Listrik Tenaga Air</div>
+      <div class="section-sub">Turbin Pelton / Francis / Kaplan / Crossflow</div>
+    </div>
+    <span class="section-tag">EBT</span>
+  </div>
+  <div class="section-body">
+    <div class="two-col">
+      <div>
+        <div class="formula-block">
+          <div class="formula-label">Daya PLTA</div>
+          <div class="formula-main">P = ρ · g · Q · H · η</div>
+          <div class="formula-vars">
+ρ = 1.000 kg/m³ (air)<br>
+g = 9.81 m/s²<br>
+Q = debit (m³/s)<br>
+H = head efektif (m)<br>
+η = efisiensi total (0.75–0.92)
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4>Jenis Turbin Air</h4>
+        <table class="cs-table">
+          <tr><th>Turbin</th><th>Head (m)</th><th>Tipe</th></tr>
+          <tr><td><strong>Pelton</strong></td><td class="highlight">&gt;300</td><td>Impuls</td></tr>
+          <tr><td><strong>Francis</strong></td><td class="blue">10–300</td><td>Reaksi</td></tr>
+          <tr><td><strong>Kaplan</strong></td><td class="green">&lt;30</td><td>Prop. Aksial</td></tr>
+          <tr><td><strong>Crossflow</strong></td><td>2–200</td><td>Impuls-Reaksi</td></tr>
+        </table>
+      </div>
+    </div>
+    <h4>Klasifikasi Kapasitas</h4>
+    <div class="info-grid">
+      <div class="info-card"><div class="info-val" style="color:var(--water);font-size:14px">&lt;5 kW</div><div class="info-key">Piko Hidro</div></div>
+      <div class="info-card"><div class="info-val" style="color:var(--water);font-size:14px">5–100 kW</div><div class="info-key">Mikro Hidro</div></div>
+      <div class="info-card"><div class="info-val" style="color:var(--water);font-size:14px">100 kW–1 MW</div><div class="info-key">Mini Hidro</div></div>
+      <div class="info-card"><div class="info-val" style="color:var(--water);font-size:14px">1–10 MW</div><div class="info-key">Kecil</div></div>
+      <div class="info-card"><div class="info-val" style="color:var(--water);font-size:14px">&gt;100 MW</div><div class="info-key">Besar (Saguling, Cirata, Jatiluhur)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PLTS ══════════ -->
+<div class="section-panel s-plts" id="plts">
+  <div class="section-header">
+    <div class="section-icon">☀️</div>
+    <div class="section-title-wrap">
+      <div class="section-title">PLTS — Pembangkit Listrik Tenaga Surya</div>
+      <div class="section-sub">Fotovoltaik · Data Global Solar Atlas v2.13 · IEC 61724</div>
+    </div>
+    <span class="section-tag">EBT</span>
+  </div>
+  <div class="section-body">
+    <div class="two-col">
+      <div>
+        <div class="formula-block">
+          <div class="formula-label">Energi Harian (Rumus Utama)</div>
+          <div class="formula-main">E = P × PSH × PR</div>
+          <div class="formula-vars">
+E   = Energi harian (kWh)<br>
+P   = Kapasitas terpasang (kWp)<br>
+PSH = Peak Sun Hours = GHI (jam/hari)<br>
+PR  = Performance Ratio (0.70–0.85)
+          </div>
+        </div>
+        <div class="formula-block">
+          <div class="formula-label">Koreksi Suhu Panel</div>
+          <div class="formula-main">ΔP = γ × (T_cell − 25°C)</div>
+          <div class="formula-vars">
+γ      = koef. suhu Pmax (%/°C)<br>
+         Mono-Si: −0.35 s.d. −0.45 %/°C<br>
+T_cell = suhu operasi panel (°C)<br>
+T_STC  = 25°C (Standard Test Condition)
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4>Indikator Kinerja (IEC 61724)</h4>
+        <table class="cs-table">
+          <tr><th>Indikator</th><th>Rumus</th><th>Satuan</th></tr>
+          <tr><td>Ref. Yield (Yr)</td><td class="formula-vars" style="font-family:var(--mono)">GHI / 1.0</td><td>h/hari</td></tr>
+          <tr><td>System Yield (Yf)</td><td class="formula-vars" style="font-family:var(--mono)">E_AC / P_rated</td><td>kWh/kWp/hari</td></tr>
+          <tr><td><strong>PR</strong></td><td class="highlight" style="font-family:var(--mono)">Yf / Yr</td><td>—</td></tr>
+          <tr><td>CF</td><td class="formula-vars" style="font-family:var(--mono)">E_thn/(P×8760)</td><td>%</td></tr>
+          <tr><td>Specific Prod.</td><td class="formula-vars" style="font-family:var(--mono)">E_thn / P</td><td>kWh/kWp/thn</td></tr>
+        </table>
+        <h4 style="margin-top:14px">Data GSA v2.13 — Indonesia</h4>
+        <table class="cs-table">
+          <tr><th>Lokasi</th><th>GHI</th><th>PVOUT/thn</th><th>CF</th></tr>
+          <tr><td>Jakarta</td><td>4.50</td><td>1.319</td><td>15.1%</td></tr>
+          <tr><td>Surabaya</td><td>5.36</td><td>1.570</td><td>17.9%</td></tr>
+          <tr><td><strong>Kupang NTT</strong></td><td class="highlight">5.72</td><td class="highlight">1.690</td><td class="highlight">19.3%</td></tr>
+          <tr><td>Rata-rata Nsl.</td><td>4.62</td><td>~1.339</td><td>~15.3%</td></tr>
+        </table>
+      </div>
+    </div>
+    <h4>Arsitektur Sistem PLTS</h4>
+    <div class="flow-diagram">
+      <div class="flow-box" style="border-color:rgba(245,166,35,0.4)">☀️ Panel PV<div class="flow-note">DC out</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">📦 DC Combiner<div class="flow-note">String fuse</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box" style="border-color:rgba(245,166,35,0.4)">🔄 Inverter MPPT<div class="flow-note">DC→AC</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">⚡ AC Panel<div class="flow-note">Proteksi</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">🏭 Grid PLN</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PLTB ══════════ -->
+<div class="section-panel s-pltb" id="pltb">
+  <div class="section-header">
+    <div class="section-icon">🌀</div>
+    <div class="section-title-wrap">
+      <div class="section-title">PLTB — Pembangkit Listrik Tenaga Bayu</div>
+      <div class="section-sub">Hukum Hellmann · Batas Betz (0.593) · Kurva Daya Turbin</div>
+    </div>
+    <span class="section-tag">EBT</span>
+  </div>
+  <div class="section-body">
+    <div class="two-col">
+      <div>
+        <div class="formula-block">
+          <div class="formula-label">Daya Angin Teoritis</div>
+          <div class="formula-main">P = ½ · ρ · A · v³</div>
+          <div class="formula-vars">
+ρ = kerapatan udara (kg/m³)<br>
+  → Standar: 1.225 kg/m³ @ 15°C SL<br>
+  → Tropis Indonesia: ~1.18–1.20<br>
+A = π·(D/2)²  [m², luas sapuan rotor]<br>
+v = kecepatan angin di hub (m/s)
+          </div>
+        </div>
+        <div class="formula-block">
+          <div class="formula-label">Batas Betz (Max Ekstrasi Energi)</div>
+          <div class="formula-main">Cp_max = 16/27 = 0.593</div>
+          <div class="formula-vars">
+P_out = Cp × P_angin × η<br>
+Turbin modern: Cp = 0.35–0.48
+          </div>
+        </div>
+        <div class="formula-block">
+          <div class="formula-label">Koreksi Ketinggian (Hellmann)</div>
+          <div class="formula-main">v₂ = v₁ × (h₂/h₁)^α</div>
+          <div class="formula-vars">
+v₁ = kec. angin referensi (umumnya di 10m)<br>
+v₂ = kec. angin di ketinggian hub<br>
+α  = koef. kekasaran (lihat tabel →)
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4>Koefisien Kekasaran (α)</h4>
+        <table class="cs-table">
+          <tr><th>Permukaan</th><th>α</th></tr>
+          <tr><td>Laut / pantai terbuka</td><td class="highlight">0.10</td></tr>
+          <tr><td>Padang rumput / sawah</td><td>0.14</td></tr>
+          <tr><td>Perkebunan jarang</td><td>0.16</td></tr>
+          <tr><td>Pinggiran kota</td><td>0.20</td></tr>
+          <tr><td>Hutan lebat / kota</td><td class="highlight">0.33</td></tr>
+        </table>
+        <h4>Logika Operasi Turbin</h4>
+        <table class="cs-table">
+          <tr><th>Kondisi</th><th>Status</th><th>Daya</th></tr>
+          <tr><td>v &lt; v_ci</td><td class="badge badge-red">OFF</td><td>0</td></tr>
+          <tr><td>v_ci ≤ v &lt; v_r</td><td class="badge badge-solar">Parsial</td><td>P∝v³</td></tr>
+          <tr><td>v_r ≤ v &lt; v_co</td><td class="badge badge-green">PENUH</td><td>P_rated</td></tr>
+          <tr><td>v ≥ v_co</td><td class="badge badge-red">TRIP</td><td>0</td></tr>
+        </table>
+        <div class="note-box info"><strong>Nilai tipikal:</strong> v_ci = 3 m/s · v_rated = 12 m/s · v_co = 25 m/s</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PLTP ══════════ -->
+<div class="section-panel s-pltp" id="pltp">
+  <div class="section-header">
+    <div class="section-icon">🌋</div>
+    <div class="section-title-wrap">
+      <div class="section-title">PLTP — Pembangkit Listrik Tenaga Panas Bumi</div>
+      <div class="section-sub">Dry Steam · Flash Steam · Binary Cycle (ORC)</div>
+    </div>
+    <span class="section-tag">EBT</span>
+  </div>
+  <div class="section-body">
+    <div class="two-col">
+      <div>
+        <div class="formula-block">
+          <div class="formula-label">Daya PLTP</div>
+          <div class="formula-main">P = ṁ × (h_in − h_out) × η</div>
+          <div class="formula-vars">
+ṁ     = laju alir uap (kg/s)<br>
+h_in  = entalpi uap masuk turbin (kJ/kg)<br>
+h_out = entalpi uap keluar (kJ/kg)<br>
+η     = efisiensi turbin (0.80–0.90)
+          </div>
+        </div>
+        <div class="note-box">🏆 Indonesia: <strong>Potensi ~23.966 MWe</strong> (terbesar ke-2 dunia)</div>
+      </div>
+      <div>
+        <h4>Tipe Sistem PLTP</h4>
+        <table class="cs-table">
+          <tr><th>Tipe</th><th>Suhu (°C)</th><th>Contoh</th></tr>
+          <tr><td>Dry Steam</td><td class="highlight">&gt;235</td><td>Kamojang, Darajat</td></tr>
+          <tr><td>Flash Steam</td><td>150–235</td><td>Wayang Windu</td></tr>
+          <tr><td>Binary (ORC)</td><td class="green">&lt;150</td><td>Lahendong (sebag.)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ GRID ══════════ -->
+<div class="section-panel s-grid" id="grid">
+  <div class="section-header">
+    <div class="section-icon">🔌</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Sistem Grid & Daya Listrik</div>
+      <div class="section-sub">Tegangan · Daya · Power Factor · Load Factor</div>
+    </div>
+    <span class="section-tag">Sistem</span>
+  </div>
+  <div class="section-body">
+    <div class="two-col">
+      <div>
+        <div class="formula-block">
+          <div class="formula-label">Segitiga Daya</div>
+          <div class="formula-main">S² = P² + Q²</div>
+          <div class="formula-vars">
+P = V·I·cos φ  [W — Daya Aktif]<br>
+Q = V·I·sin φ  [VAR — Daya Reaktif]<br>
+S = V·I        [VA — Daya Semu]<br>
+cos φ = Power Factor (PF)<br>
+Target PLN industri: PF ≥ 0.85
+          </div>
+        </div>
+        <div class="formula-block">
+          <div class="formula-label">Sistem 3-Phase</div>
+          <div class="formula-main">P = √3 · V_L · I_L · cos φ</div>
+          <div class="formula-vars">
+V_L = tegangan line-to-line<br>
+I_L = arus line
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="formula-block">
+          <div class="formula-label">Factor-Factor Penting</div>
+          <div class="formula-main">CF = E_aktual / (P_nom × 8760)</div>
+          <div class="formula-vars">
+Load Factor (LF) = Beban rata-rata / Beban puncak<br>
+Capacity Factor (CF) = E_aktual / E_maks<br>
+E = P × t  [kWh, P dalam kW, t dalam jam]
+          </div>
+        </div>
+        <h4>Level Tegangan Indonesia</h4>
+        <table class="cs-table">
+          <tr><th>Level</th><th>Tegangan</th><th>Fungsi</th></tr>
+          <tr><td>EHV/UHV</td><td class="highlight">500 kV</td><td>Transmisi jarak jauh</td></tr>
+          <tr><td>HV</td><td class="blue">70, 150 kV</td><td>Transmisi regional</td></tr>
+          <tr><td>MV</td><td class="green">6, 20 kV</td><td>Distribusi primer</td></tr>
+          <tr><td>LV</td><td>380/220 V</td><td>Konsumen</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ EKONOMI ══════════ -->
+<div class="section-panel s-econ" id="econ">
+  <div class="section-header">
+    <div class="section-icon">💰</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Analisis Ekonomi Pembangkit</div>
+      <div class="section-sub">LCOE · NPV · IRR · Payback Period</div>
+    </div>
+    <span class="section-tag">Ekonomi</span>
+  </div>
+  <div class="section-body">
+    <div class="two-col">
+      <div>
+        <div class="formula-block">
+          <div class="formula-label">LCOE — Levelized Cost of Energy</div>
+          <div class="formula-main">LCOE = (C_invest + C_O&M + C_bahan) / E_total</div>
+          <div class="formula-vars">Satuan: Rp/kWh atau USD/kWh</div>
+        </div>
+        <div class="formula-block">
+          <div class="formula-label">Net Present Value (NPV)</div>
+          <div class="formula-main">NPV = −C₀ + Σ[CF_t / (1+i)^t]</div>
+          <div class="formula-vars">
+C₀  = Investasi awal<br>
+CF_t = Cash flow tahun ke-t<br>
+i   = Discount rate<br>
+t   = 1 hingga n (tahun)
+          </div>
+        </div>
+        <div class="formula-block">
+          <div class="formula-label">Payback Period</div>
+          <div class="formula-main">PP = Investasi Awal / Pendapatan Bersih/thn</div>
+        </div>
+      </div>
+      <div>
+        <h4>Estimasi LCOE Indonesia (2024)</h4>
+        <table class="cs-table">
+          <tr><th>Teknologi</th><th>LCOE (Rp/kWh)</th><th>CF</th></tr>
+          <tr><td>PLTA besar</td><td class="green">400–800</td><td>40–60%</td></tr>
+          <tr><td>PLTS utility</td><td class="green">700–1.000</td><td>14–20%</td></tr>
+          <tr><td>PLTU batu bara</td><td>800–1.200</td><td>60–80%</td></tr>
+          <tr><td>PLTB onshore</td><td>800–1.200</td><td>25–45%</td></tr>
+          <tr><td>PLTP</td><td>900–1.300</td><td>70–90%</td></tr>
+          <tr><td>PLTG/PLTGU</td><td class="highlight">1.000–1.500</td><td>30–70%</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ STUDI KASUS ══════════ -->
+<div class="section-panel s-study" id="sc-plts">
+  <div class="section-header">
+    <div class="section-icon">🧮</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Studi Kasus 1 — PLTS 100 kWp di Surabaya</div>
+      <div class="section-sub">Perhitungan Energi & Analisis Indikator Kinerja</div>
+    </div>
+    <span class="section-tag">Studi Kasus</span>
+  </div>
+  <div class="section-body">
+    <div class="study-card">
+      <div class="study-header">
+        <div class="study-num study-num-solar">SK1</div>
+        <div>
+          <div class="study-title">PLTS On-Grid 100 kWp — Surabaya, Jawa Timur</div>
+          <div class="study-meta">Perumahan / Gedung Komersial · Data GSA v2.13</div>
+        </div>
+      </div>
+
+      <div class="study-given">
+        <div class="study-given-title">📋 Data yang Diberikan</div>
+        <div class="two-col">
+          <div>
+            <p>• <strong>Lokasi:</strong> Surabaya, Jawa Timur</p>
+            <p>• <strong>GHI (PSH):</strong> 5.36 kWh/m²/hari (dari GSA)</p>
+            <p>• <strong>Kapasitas (P):</strong> 100 kWp</p>
+            <p>• <strong>Performance Ratio (PR):</strong> 0.75</p>
+          </div>
+          <div>
+            <p>• <strong>Suhu operasi panel:</strong> 48°C</p>
+            <p>• <strong>Koef. suhu (γ):</strong> −0.40 %/°C</p>
+            <p>• <strong>Efisiensi panel:</strong> 20% (Mono-Si)</p>
+            <p>• <strong>Periode:</strong> 365 hari</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="study-steps">
+        <div class="step">
+          <div class="step-num">Langkah 1 — PSH & Referensi Yield (Yr)</div>
+          <div class="step-formula">PSH = GHI = 5.36 kWh/m²/hari → Yr = 5.36 jam/hari</div>
+          <div class="step-result">Yr = 5.36 jam/hari</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 2 — Koreksi Rugi Suhu</div>
+          <div class="step-formula">ΔP_suhu = |γ| × (T_cell − T_STC)</div>
+          <div class="step-calc">ΔP_suhu = 0.40% × (48 − 25) = 0.40% × 23 = 9.20%</div>
+          <div class="step-result">Rugi suhu = −9.20% dari daya nominal</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 3 — Energi Harian (Rumus Utama)</div>
+          <div class="step-formula">E_harian = P × PSH × PR</div>
+          <div class="step-calc">E_harian = 100 kWp × 5.36 jam × 0.75</div>
+          <div class="step-result">E_harian = 402 kWh/hari</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 4 — Energi Harian dengan Koreksi Suhu</div>
+          <div class="step-formula">E_koreksi = E_harian × (1 − ΔP_suhu)</div>
+          <div class="step-calc">E_koreksi = 402 × (1 − 0.092) = 402 × 0.908</div>
+          <div class="step-result">E_koreksi = 365.0 kWh/hari</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 5 — Energi Tahunan</div>
+          <div class="step-formula">E_tahunan = E_harian × 365 hari</div>
+          <div class="step-calc">E_tahunan = 402 × 365 = 146.730 kWh/tahun</div>
+          <div class="step-result">E_tahunan = 146.730 kWh = 146.73 MWh/tahun</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 6 — Yield Factor (Yf)</div>
+          <div class="step-formula">Yf = E_harian / P_rated</div>
+          <div class="step-calc">Yf = 402 / 100 = 4.02 kWh/kWp/hari</div>
+          <div class="step-result">Yf = 4.02 kWh/kWp/hari</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 7 — Performance Ratio Verifikasi</div>
+          <div class="step-formula">PR = Yf / Yr</div>
+          <div class="step-calc">PR = 4.02 / 5.36 = 0.750</div>
+          <div class="step-result">PR = 75.0% ✓ (sesuai input)</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 8 — Capacity Factor (CF)</div>
+          <div class="step-formula">CF = E_tahunan / (P_rated × 8.760 jam)</div>
+          <div class="step-calc">CF = 146.730 / (100 × 8.760) = 146.730 / 876.000</div>
+          <div class="step-result">CF = 16.75%</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 9 — Specific Production (SP)</div>
+          <div class="step-formula">SP = E_tahunan / P_rated</div>
+          <div class="step-calc">SP = 146.730 / 100</div>
+          <div class="step-result">SP = 1.467,3 kWh/kWp/tahun</div>
+        </div>
+      </div>
+
+      <div class="answer-box">
+        <div class="answer-label">✅ Ringkasan Hasil — PLTS 100 kWp Surabaya</div>
+        <div class="answer-items">
+          <div class="answer-item"><div class="answer-val">402</div><div class="answer-key">kWh/hari</div></div>
+          <div class="answer-item"><div class="answer-val">146,73</div><div class="answer-key">MWh/tahun</div></div>
+          <div class="answer-item"><div class="answer-val">75%</div><div class="answer-key">PR (Performance Ratio)</div></div>
+          <div class="answer-item"><div class="answer-val">16.75%</div><div class="answer-key">Capacity Factor</div></div>
+          <div class="answer-item"><div class="answer-val">1.467</div><div class="answer-key">kWh/kWp/thn (SP)</div></div>
+          <div class="answer-item"><div class="answer-val">4.02</div><div class="answer-key">kWh/kWp/hari (Yf)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDI KASUS 2: PLTB -->
+<div class="section-panel s-study" id="sc-pltb">
+  <div class="section-header">
+    <div class="section-icon">🧮</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Studi Kasus 2 — PLTB 2 MW di NTT</div>
+      <div class="section-sub">Koreksi Hellmann, Daya Turbin, Kurva Daya, Produksi Energi</div>
+    </div>
+    <span class="section-tag">Studi Kasus</span>
+  </div>
+  <div class="section-body">
+    <div class="study-card">
+      <div class="study-header">
+        <div class="study-num study-num-wind">SK2</div>
+        <div>
+          <div class="study-title">PLTB Onshore 1 × 2 MW — Nusa Tenggara Timur</div>
+          <div class="study-meta">Turbin HAWT 3-Sudu · D = 80 m · Hub = 80 m</div>
+        </div>
+      </div>
+
+      <div class="study-given">
+        <div class="study-given-title">📋 Data yang Diberikan</div>
+        <div class="two-col">
+          <div>
+            <p>• <strong>v_ref:</strong> 6.5 m/s @ ketinggian 10 m</p>
+            <p>• <strong>Tinggi hub:</strong> 80 m</p>
+            <p>• <strong>Koef. kekasaran (α):</strong> 0.14 (padang rumput)</p>
+            <p>• <strong>Diameter rotor (D):</strong> 80 m</p>
+            <p>• <strong>ρ udara:</strong> 1.20 kg/m³ (tropis)</p>
+          </div>
+          <div>
+            <p>• <strong>P_rated:</strong> 2.000 kW</p>
+            <p>• <strong>Cp:</strong> 0.45</p>
+            <p>• <strong>η mekanik+elektrik:</strong> 90%</p>
+            <p>• <strong>v_ci:</strong> 3 m/s · <strong>v_rated:</strong> 12 m/s · <strong>v_co:</strong> 25 m/s</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="study-steps">
+        <div class="step">
+          <div class="step-num">Langkah 1 — Luas Sapuan Rotor</div>
+          <div class="step-formula">A = π × (D/2)²</div>
+          <div class="step-calc">A = π × (80/2)² = π × 1.600 = 3,14159 × 1.600</div>
+          <div class="step-result blue">A = 5.026,5 m²</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 2 — Koreksi Kecepatan Angin ke Hub (Hellmann)</div>
+          <div class="step-formula">v_hub = v_ref × (h_hub / h_ref)^α</div>
+          <div class="step-calc">v_hub = 6.5 × (80 / 10)^0.14 = 6.5 × 8^0.14 = 6.5 × 1.3685</div>
+          <div class="step-result blue">v_hub = 8.90 m/s</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 3 — Cek Status Operasi</div>
+          <div class="step-formula">v_ci = 3 m/s ≤ v_hub = 8.90 m/s &lt; v_rated = 12 m/s → Parsial</div>
+          <div class="step-calc">P_parsial = P_rated × [(v_hub − v_ci) / (v_rated − v_ci)]³</div>
+          <div class="step-calc">P_parsial = 2000 × [(8.90 − 3) / (12 − 3)]³ = 2000 × [5.90/9]³</div>
+          <div class="step-calc">P_parsial = 2000 × 0.6556³ = 2000 × 0.2817</div>
+          <div class="step-result blue">P_sebelum_η = 563.4 kW (dari kurva kubik)</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 4 — Daya Angin Teoritis (Verifikasi)</div>
+          <div class="step-formula">P_angin = ½ × ρ × A × v_hub³</div>
+          <div class="step-calc">P_angin = 0.5 × 1.20 × 5026.5 × 8.90³</div>
+          <div class="step-calc">P_angin = 0.5 × 1.20 × 5026.5 × 704.97 = 2.127.980 W</div>
+          <div class="step-result blue">P_angin_teoritis = 2.128 kW</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 5 — Daya Keluaran Bersih</div>
+          <div class="step-formula">P_out = P_turbin_kurva × η_mekanikal</div>
+          <div class="step-calc">P_out = 563.4 × 0.90</div>
+          <div class="step-result blue">P_out = 507.1 kW (net)</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 6 — Produksi Energi Tahunan</div>
+          <div class="step-formula">E_tahunan = P_out × 8.760 jam/tahun</div>
+          <div class="step-calc">E_tahunan = 507.1 × 8.760 = 4.442.196 kWh</div>
+          <div class="step-result blue">E_tahunan = 4.442 MWh/tahun = 4.44 GWh/tahun</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 7 — Capacity Factor</div>
+          <div class="step-formula">CF = P_out / P_rated × 100%</div>
+          <div class="step-calc">CF = 507.1 / 2.000 × 100%</div>
+          <div class="step-result blue">CF = 25.4%</div>
+        </div>
+      </div>
+
+      <div class="answer-box blue">
+        <div class="answer-label">✅ Ringkasan Hasil — PLTB 2 MW NTT</div>
+        <div class="answer-items">
+          <div class="answer-item"><div class="answer-val blue">8.90</div><div class="answer-key">m/s @ hub 80m</div></div>
+          <div class="answer-item"><div class="answer-val blue">507.1</div><div class="answer-key">kW (daya keluaran)</div></div>
+          <div class="answer-item"><div class="answer-val blue">4.442</div><div class="answer-key">MWh/tahun</div></div>
+          <div class="answer-item"><div class="answer-val blue">25.4%</div><div class="answer-key">Capacity Factor</div></div>
+          <div class="answer-item"><div class="answer-val blue">2.128</div><div class="answer-key">kW (daya teoritis)</div></div>
+          <div class="answer-item"><div class="answer-val blue">Parsial</div><div class="answer-key">Status Operasi</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDI KASUS 3: PLTA Mikro -->
+<div class="section-panel s-study" id="sc-plta">
+  <div class="section-header">
+    <div class="section-icon">🧮</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Studi Kasus 3 — PLTA Mikro Hidro 250 kW</div>
+      <div class="section-sub">Sizing turbin, daya yang dihasilkan, verifikasi kapasitas</div>
+    </div>
+    <span class="section-tag">Studi Kasus</span>
+  </div>
+  <div class="section-body">
+    <div class="study-card">
+      <div class="study-header">
+        <div class="study-num study-num-water">SK3</div>
+        <div>
+          <div class="study-title">Mikro Hidro — Sungai di Sulawesi Tengah</div>
+          <div class="study-meta">Turbin Francis · Run-of-River (tanpa bendungan besar)</div>
+        </div>
+      </div>
+      <div class="study-given">
+        <div class="study-given-title">📋 Data yang Diberikan</div>
+        <div class="two-col">
+          <div>
+            <p>• <strong>Debit (Q):</strong> 3.5 m³/s</p>
+            <p>• <strong>Head bersih (H_net):</strong> 10 m</p>
+            <p>• <strong>Efisiensi sistem (η):</strong> 82%</p>
+          </div>
+          <div>
+            <p>• <strong>ρ air:</strong> 1.000 kg/m³</p>
+            <p>• <strong>g:</strong> 9.81 m/s²</p>
+            <p>• <strong>Turbin:</strong> Francis (H: 10–300 m) ✓</p>
+          </div>
+        </div>
+      </div>
+      <div class="study-steps">
+        <div class="step">
+          <div class="step-num">Langkah 1 — Daya Teoritis Maksimum</div>
+          <div class="step-formula">P_teoritis = ρ × g × Q × H</div>
+          <div class="step-calc">P = 1000 × 9.81 × 3.5 × 10 = 343.350 W</div>
+          <div class="step-result green">P_teoritis = 343.35 kW</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 2 — Daya Keluaran Aktual</div>
+          <div class="step-formula">P_aktual = P_teoritis × η</div>
+          <div class="step-calc">P_aktual = 343.35 × 0.82</div>
+          <div class="step-result green">P_aktual = 281.5 kW ≈ 250 kW (dengan faktor keamanan)</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 3 — Energi Tahunan (asumsi CF = 65%)</div>
+          <div class="step-formula">E = P_aktual × 8.760 jam × CF</div>
+          <div class="step-calc">E = 281.5 × 8760 × 0.65 = 1.603.890 kWh</div>
+          <div class="step-result green">E_tahunan ≈ 1.604 MWh/tahun</div>
+        </div>
+      </div>
+      <div class="answer-box green">
+        <div class="answer-label">✅ Hasil — PLTA Mikro Hidro</div>
+        <div class="answer-items">
+          <div class="answer-item"><div class="answer-val green">281.5</div><div class="answer-key">kW Daya Aktual</div></div>
+          <div class="answer-item"><div class="answer-val green">1.604</div><div class="answer-key">MWh/tahun</div></div>
+          <div class="answer-item"><div class="answer-val green">Francis</div><div class="answer-key">Jenis Turbin (H=10m)</div></div>
+          <div class="answer-item"><div class="answer-val green">82%</div><div class="answer-key">Efisiensi Sistem</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDI KASUS 4: LCOE & NPV -->
+<div class="section-panel s-study" id="sc-econ">
+  <div class="section-header">
+    <div class="section-icon">🧮</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Studi Kasus 4 — Analisis Ekonomi PLTS 500 kWp</div>
+      <div class="section-sub">LCOE, NPV, Payback Period — Kelayakan Investasi</div>
+    </div>
+    <span class="section-tag">Studi Kasus</span>
+  </div>
+  <div class="section-body">
+    <div class="study-card">
+      <div class="study-header">
+        <div class="study-num" style="background:rgba(162,155,254,0.15);color:var(--econ)">SK4</div>
+        <div>
+          <div class="study-title">PLTS On-Grid 500 kWp — Analisis LCOE & NPV</div>
+          <div class="study-meta">Gedung Industri · Surabaya · Masa proyek 25 tahun</div>
+        </div>
+      </div>
+      <div class="study-given">
+        <div class="study-given-title">📋 Data yang Diberikan</div>
+        <div class="two-col">
+          <div>
+            <p>• <strong>Kapasitas:</strong> 500 kWp</p>
+            <p>• <strong>Investasi awal (C₀):</strong> Rp 4.500.000.000</p>
+            <p>• <strong>Biaya O&M/tahun:</strong> Rp 45.000.000</p>
+            <p>• <strong>Masa proyek (n):</strong> 25 tahun</p>
+          </div>
+          <div>
+            <p>• <strong>GHI Surabaya:</strong> 5.36 kWh/m²/hari, PR=0.75</p>
+            <p>• <strong>Harga listrik PLN:</strong> Rp 1.350/kWh</p>
+            <p>• <strong>Discount rate (i):</strong> 8% per tahun</p>
+            <p>• <strong>Degradasi panel:</strong> 0.5%/tahun</p>
+          </div>
+        </div>
+      </div>
+      <div class="study-steps">
+        <div class="step">
+          <div class="step-num">Langkah 1 — Produksi Energi Tahun Pertama</div>
+          <div class="step-formula">E_thn1 = P × PSH × PR × 365</div>
+          <div class="step-calc">E_thn1 = 500 × 5.36 × 0.75 × 365 = 733.650 kWh/tahun</div>
+          <div class="step-result" style="color:var(--econ)">E_thn1 = 733.650 kWh ≈ 733.65 MWh/tahun</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 2 — Total Energi 25 Tahun (dengan degradasi 0.5%/thn)</div>
+          <div class="step-formula">E_total ≈ E_thn1 × [(1 − (0.995)^25) / (1 − 0.995)] × 1/(25)</div>
+          <div class="step-calc">Faktor degradasi rata-rata ≈ 0.9375 → E_total = 733.650 × 25 × 0.9375 ≈ 17.191.406 kWh</div>
+          <div class="step-result" style="color:var(--econ)">E_total 25 thn ≈ 17.191 MWh = 17.19 GWh</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 3 — Total Biaya Proyek (25 thn)</div>
+          <div class="step-formula">C_total = C₀ + C_O&M × n</div>
+          <div class="step-calc">C_total = 4.500.000.000 + (45.000.000 × 25) = 4.500.000.000 + 1.125.000.000</div>
+          <div class="step-result" style="color:var(--econ)">C_total = Rp 5.625.000.000</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 4 — LCOE</div>
+          <div class="step-formula">LCOE = C_total / E_total</div>
+          <div class="step-calc">LCOE = 5.625.000.000 / 17.191.406 = 327 Rp/kWh</div>
+          <div class="step-result" style="color:var(--econ)">LCOE ≈ Rp 327/kWh (sangat kompetitif vs PLN Rp 1.350)</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 5 — Pendapatan Bersih Tahun 1</div>
+          <div class="step-formula">Pendapatan = E_thn1 × Tarif_PLN − C_O&M</div>
+          <div class="step-calc">= 733.650 × 1.350 − 45.000.000 = 990.427.500 − 45.000.000</div>
+          <div class="step-result" style="color:var(--econ)">Pendapatan bersih thn 1 = Rp 945.427.500/tahun</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 6 — Payback Period (Sederhana)</div>
+          <div class="step-formula">PP = C₀ / Pendapatan_bersih_per_tahun</div>
+          <div class="step-calc">PP = 4.500.000.000 / 945.427.500</div>
+          <div class="step-result" style="color:var(--econ)">PP ≈ 4.76 tahun ≈ <strong>~5 tahun</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-num">Langkah 7 — NPV Sederhana (n=25, i=8%)</div>
+          <div class="step-formula">NPV = −C₀ + Pendapatan × [(1−(1+i)^−n)/i]</div>
+          <div class="step-calc">Annuity factor = [1−(1.08)^−25]/0.08 = [1−0.1460]/0.08 = 10.675</div>
+          <div class="step-calc">NPV = −4.500.000.000 + (945.427.500 × 10.675)</div>
+          <div class="step-calc">NPV = −4.500.000.000 + 10.090.438.125</div>
+          <div class="step-result" style="color:var(--econ)">NPV ≈ Rp 5.590.000.000 &gt; 0 → <strong>LAYAK</strong> ✅</div>
+        </div>
+      </div>
+      <div class="answer-box" style="background:rgba(162,155,254,0.07);border-color:rgba(162,155,254,0.25)">
+        <div class="answer-label">✅ Hasil Analisis Ekonomi PLTS 500 kWp</div>
+        <div class="answer-items">
+          <div class="answer-item"><div class="answer-val" style="color:var(--econ)">Rp 327</div><div class="answer-key">LCOE per kWh</div></div>
+          <div class="answer-item"><div class="answer-val" style="color:var(--econ)">~5 thn</div><div class="answer-key">Payback Period</div></div>
+          <div class="answer-item"><div class="answer-val" style="color:var(--econ)">Rp 5,59 M</div><div class="answer-key">NPV (25 thn)</div></div>
+          <div class="answer-item"><div class="answer-val" style="color:var(--econ)">LAYAK</div><div class="answer-key">Keputusan Investasi</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ QUICK REFERENCE ══════════ -->
+<div class="section-panel" id="quickref">
+  <div class="section-header">
+    <div class="section-icon">📌</div>
+    <div class="section-title-wrap">
+      <div class="section-title" style="color:var(--text)">Quick Reference — Semua Rumus</div>
+      <div class="section-sub">Ringkasan cepat semua rumus penting Smt.6</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="formula-grid">
+      <div class="fq-card"><div class="fq-title" style="color:var(--steam)">🔥 PLTU</div><div class="fq-formula" style="color:var(--steam)">η = W_net / Q_in<br>W_net = (h₁−h₂)−(h₄−h₃)</div></div>
+      <div class="fq-card"><div class="fq-title" style="color:var(--geo)">💨 PLTG</div><div class="fq-formula" style="color:var(--geo)">η = 1 − 1/r_p^((γ−1)/γ)</div></div>
+      <div class="fq-card"><div class="fq-title" style="color:var(--geo)">⚙️ PLTGU</div><div class="fq-formula" style="color:var(--geo)">η_cc = η_GT + η_ST(1−η_GT)</div></div>
+      <div class="fq-card"><div class="fq-title" style="color:var(--water)">💧 PLTA</div><div class="fq-formula" style="color:var(--water)">P = ρ · g · Q · H · η</div></div>
+      <div class="fq-card"><div class="fq-title" style="color:var(--solar)">☀️ PLTS</div><div class="fq-formula" style="color:var(--solar)">E = P × PSH × PR<br>PR = Yf / Yr</div></div>
+      <div class="fq-card"><div class="fq-title" style="color:var(--wind)">🌀 PLTB Daya</div><div class="fq-formula" style="color:var(--wind)">P = Cp × ½ρAv³ × η</div></div>
+      <div class="fq-card"><div class="fq-title" style="color:var(--wind)">🌀 PLTB Hellmann</div><div class="fq-formula" style="color:var(--wind)">v₂ = v₁ × (h₂/h₁)^α</div></div>
+      <div class="fq-card"><div class="fq-title" style="color:var(--wind)">⚡ Batas Betz</div><div class="fq-formula" style="color:var(--wind)">Cp_max = 16/27 = 0.593</div></div>
+      <div class="fq-card"><div class="fq-title" style="color:var(--grid)">🔌 Daya Listrik</div><div class="fq-formula" style="color:var(--grid)">S² = P² + Q²<br>P = √3·V·I·cosφ</div></div>
+      <div class="fq-card"><div class="fq-title" style="color:var(--grid)">📊 Capacity Factor</div><div class="fq-formula" style="color:var(--grid)">CF = E_aktual / (P × 8760)</div></div>
+      <div class="fq-card"><div class="fq-title" style="color:var(--econ)">💰 LCOE</div><div class="fq-formula" style="color:var(--econ)">LCOE = C_total / E_total</div></div>
+      <div class="fq-card"><div class="fq-title" style="color:var(--econ)">💰 NPV</div><div class="fq-formula" style="color:var(--econ)">NPV = −C₀ + Σ[CF_t/(1+i)^t]</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PERBANDINGAN ══════════ -->
+<div class="section-panel" id="compare">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <div class="section-title-wrap">
+      <div class="section-title" style="color:var(--text)">Perbandingan Teknologi Pembangkit</div>
+      <div class="section-sub">CF · LCOE · Umur Teknis · Pro & Kontra</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <table class="cs-table">
+      <tr><th>Teknologi</th><th>CF Tipikal</th><th>Umur (thn)</th><th>LCOE (Rp/kWh)</th><th>Emisi</th><th>Fleksibilitas</th></tr>
+      <tr><td>⚡ PLTA Besar</td><td class="green">40–60%</td><td>50–100</td><td class="green">400–800</td><td class="green">Sangat rendah</td><td>Tinggi</td></tr>
+      <tr><td>☀️ PLTS</td><td>14–20%</td><td>25–30</td><td class="green">700–1.000</td><td class="green">Nol</td><td>Rendah</td></tr>
+      <tr><td>🔥 PLTU Batu Bara</td><td class="highlight">60–80%</td><td>30–40</td><td>800–1.200</td><td class="highlight">Sangat tinggi</td><td class="highlight">Tinggi</td></tr>
+      <tr><td>🌀 PLTB Onshore</td><td>25–45%</td><td>20–25</td><td>800–1.200</td><td class="green">Nol</td><td>Rendah</td></tr>
+      <tr><td>🌋 PLTP</td><td class="green">70–90%</td><td>30–40</td><td>900–1.300</td><td class="green">Sangat rendah</td><td>Sedang</td></tr>
+      <tr><td>💨 PLTGU (CCGT)</td><td>55–70%</td><td>25–30</td><td class="highlight">1.000–1.500</td><td>Sedang</td><td class="green">Sangat tinggi</td></tr>
+    </table>
+    <div class="chart-wrap">
+      <div class="chart-title">Perbandingan Capacity Factor (%) — Teknologi Pembangkit</div>
+      <canvas id="cfChart" height="140"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ KURVA DAYA PLTB ══════════ -->
+<div class="section-panel s-pltb" id="pltb-chart">
+  <div class="section-header">
+    <div class="section-icon">📈</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Kurva Daya Turbin Angin 2 MW</div>
+      <div class="section-sub">Visualisasi daya vs kecepatan angin — v_ci=3 · v_rated=12 · v_co=25 m/s</div>
+    </div>
+    <span class="section-tag" style="background:rgba(0,212,255,0.10);color:var(--wind)">EBT</span>
+  </div>
+  <div class="section-body">
+    <div class="two-col">
+      <div>
+        <div class="chart-wrap">
+          <div class="chart-title">Kurva Daya P(v) — Turbin 2 MW (Cp=0.45, D=80m)</div>
+          <canvas id="windCurveChart" height="200"></canvas>
+        </div>
+      </div>
+      <div>
+        <h4>Interpretasi Kurva</h4>
+        <table class="cs-table">
+          <tr><th>Zone</th><th>v (m/s)</th><th>Daya</th><th>Keterangan</th></tr>
+          <tr><td><span class="badge badge-red">Zona 1</span></td><td>0 – 3</td><td>0 kW</td><td>Di bawah cut-in, rotor diam</td></tr>
+          <tr><td><span class="badge badge-solar">Zona 2</span></td><td>3 – 12</td><td>∝ v³</td><td>Daya naik kubik (parsial)</td></tr>
+          <tr><td><span class="badge badge-green">Zona 3</span></td><td>12 – 25</td><td>2.000 kW</td><td>Rated power, pitch control</td></tr>
+          <tr><td><span class="badge badge-red">Zona 4</span></td><td>> 25</td><td>0 kW</td><td>Cut-out, turbin dimatikan</td></tr>
+        </table>
+        <div class="note-box warn">⚡ <strong>Perhatian:</strong> Daya ∝ v³ — jika kecepatan angin naik 2×, daya naik 8×! Ini mengapa pemilihan lokasi sangat penting.</div>
+        <div class="formula-block">
+          <button class="copy-btn" onclick="copyFormula(this,'P_out = P_rated × [(v−v_ci)/(v_r−v_ci)]³')" >Copy</button>
+          <div class="formula-label">Rumus Zona Parsial (v_ci ≤ v < v_rated)</div>
+          <div class="formula-main">P = P_r × [(v − v_ci)/(v_r − v_ci)]³</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CARA MENULIS ══════════ -->
+<div class="section-panel" id="cara-menulis">
+  <div class="section-header">
+    <div class="section-icon">✏️</div>
+    <div class="section-title-wrap">
+      <div class="section-title" style="color:var(--solar)">Cara Menulis Catatan Kuliah</div>
+      <div class="section-sub">Format standar catatan akademik teknik energi listrik · Referensi: Google Docs Smt.6</div>
+    </div>
+    <span class="section-tag" style="background:rgba(245,166,35,0.12);color:var(--solar)">Panduan</span>
+  </div>
+  <div class="section-body">
+    <div class="two-col">
+      <div>
+        <h4>10 Aturan Format Catatan</h4>
+        <div class="menulis-step">
+          <div class="menulis-num">1</div>
+          <div class="menulis-body">
+            <div class="menulis-title">Header Pertemuan — selalu tulis nomor & tanggal</div>
+            <div class="menulis-ex">Pertemuan-5 (23/3/26)</div>
+          </div>
+        </div>
+        <div class="menulis-step">
+          <div class="menulis-num">2</div>
+          <div class="menulis-body">
+            <div class="menulis-title">Penilaian — tulis di pertemuan 1, tanpa tabel</div>
+            <div class="menulis-ex">Tugas 10%
+UTS 10%
+Studi Kasus 55%</div>
+          </div>
+        </div>
+        <div class="menulis-step">
+          <div class="menulis-num">3</div>
+          <div class="menulis-body">
+            <div class="menulis-title">Definisi — gunakan titik dua (:) yang disejajarkan</div>
+            <div class="menulis-ex">GHI   : Global Horizontal Irradiance
+PR    : Performance Ratio = Yf/Yr
+Betz  : Max ekstrasi = 16/27 = 0.593</div>
+          </div>
+        </div>
+        <div class="menulis-step">
+          <div class="menulis-num">4</div>
+          <div class="menulis-body">
+            <div class="menulis-title">Rumus — nama → formula → keterangan variabel</div>
+            <div class="menulis-ex">Daya Angin
+P = ½ × ρ × A × v³
+
+ρ = kerapatan udara (kg/m³)
+A = luas sapuan (m²)
+v = kec. angin di hub (m/s)</div>
+          </div>
+        </div>
+        <div class="menulis-step">
+          <div class="menulis-num">5</div>
+          <div class="menulis-body">
+            <div class="menulis-title">Alur proses — gunakan panah teks</div>
+            <div class="menulis-ex">Boiler → Turbin → Kondenser → Pompa → (ulang)
+         ↑ bahan bakar</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="menulis-step">
+          <div class="menulis-num">6</div>
+          <div class="menulis-body">
+            <div class="menulis-title">Klasifikasi — koma untuk singkat, bullet untuk panjang</div>
+            <div class="menulis-ex">Konvensional: PLTU, PLTG, PLTA, PLTN
+
+EBT:
+  - PLTS (Surya)
+  - PLTB (Bayu)
+  - PLTP (Panas Bumi)</div>
+          </div>
+        </div>
+        <div class="menulis-step">
+          <div class="menulis-num">7</div>
+          <div class="menulis-body">
+            <div class="menulis-title">Catatan penting — tandai dengan simbol</div>
+            <div class="menulis-ex">*Betz limit tidak bisa dilanggar secara fisika*
+→ Turbin terbaik: Cp ~ 0.45–0.48
+NB: Indonesia tropis → PLTS paling prospektif</div>
+          </div>
+        </div>
+        <div class="menulis-step">
+          <div class="menulis-num">8</div>
+          <div class="menulis-body">
+            <div class="menulis-title">Contoh numerik — tulis lengkap saat dosen beri contoh</div>
+            <div class="menulis-ex">Contoh: P=100kWp, GHI=5.36, PR=0.75
+→ E = 100 × 5.36 × 0.75 = 402 kWh/hari</div>
+          </div>
+        </div>
+        <div class="menulis-step">
+          <div class="menulis-num">9</div>
+          <div class="menulis-body">
+            <div class="menulis-title">Singkatan konsisten — jangan campur format</div>
+            <div class="menulis-ex">✓ PLTS, PLTB, PLTU (pakai singkatan resmi)
+✗ solar panel, wind turbine (hindari campur bahasa)</div>
+          </div>
+        </div>
+        <div class="menulis-step">
+          <div class="menulis-num">10</div>
+          <div class="menulis-body">
+            <div class="menulis-title">Review — lengkapi & tambahkan diagram saat di rumah</div>
+            <div class="menulis-ex">Setelah kuliah:
+→ Lengkapi keterangan variabel
+→ Buat ringkasan 3–5 poin kunci
+→ Cek konsistensi satuan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <h4>Contoh Halaman Catatan Lengkap</h4>
+    <div class="formula-block" style="font-family:var(--mono);font-size:12px;line-height:1.9">
+<div style="color:var(--solar);font-weight:700">═══════════════════════════════════════
+Pertemuan-5 (23/3/26)
+PLTS - PEMBANGKIT LISTRIK TENAGA SURYA
+═══════════════════════════════════════</div>
+<span style="color:var(--text2)">Prinsip: Efek Fotovoltaik (Einstein, 1905)
+  - Foton menumbuk sel Si → elektron tereksitasi → arus DC
+  - DC → inverter → AC
+
+Rumus Energi Harian:
+  E = P × PSH × PR
+
+  P   = kapasitas terpasang (kWp)
+  PSH = Peak Sun Hours = GHI (jam/hari)
+  PR  = Performance Ratio (0.70–0.85)
+
+  </span><span style="color:var(--grid)">Contoh:</span><span style="color:var(--text2)"> P=100kWp, GHI=5 jam/hari, PR=0.75
+  → E = 100 × 5 × 0.75 = 375 kWh/hari
+
+Indikator Kinerja:
+  Yr  = GHI = 5.0 jam/hari
+  Yf  = E/P = 375/100 = 3.75 kWh/kWp/hari
+  PR  = Yf/Yr = 3.75/5.0 = 0.75 ✓
+  CF  = E_thn/(P×8760) = 136.875/(100×8760) = 15.6%
+
+</span><span style="color:var(--solar)">*Kupang NTT = lokasi terbaik PLTS di Indonesia*</span>
+<span style="color:var(--text3)">→ GHI 5.72, PVOUT 1.690 kWh/kWp/thn, CF 19.3%
+═══════════════════════════════════════</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ GLOSSARY ══════════ -->
+<div class="section-panel" id="glossary">
+  <div class="section-header">
+    <div class="section-icon">📖</div>
+    <div class="section-title-wrap">
+      <div class="section-title" style="color:var(--econ)">Glossary — Kamus Istilah Teknik Energi</div>
+      <div class="section-sub">Definisi singkat semua istilah penting Semester 6</div>
+    </div>
+    <span class="section-tag" style="background:rgba(162,155,254,0.12);color:var(--econ)">Referensi</span>
+  </div>
+  <div class="section-body">
+    <div class="glossary-grid">
+      <div class="gloss-item"><div class="gloss-term">GHI</div><div class="gloss-def">Global Horizontal Irradiance — total radiasi surya pada permukaan horizontal per satuan area. Satuan: kWh/m²/hari.</div><div class="gloss-tag">PLTS</div></div>
+      <div class="gloss-item"><div class="gloss-term">PSH</div><div class="gloss-def">Peak Sun Hours — jam setara sinar matahari penuh (1.000 W/m²). Numeriknya sama dengan GHI harian dalam kWh/m².</div><div class="gloss-tag">PLTS</div></div>
+      <div class="gloss-item"><div class="gloss-term">PR (Performance Ratio)</div><div class="gloss-def">Rasio yield aktual sistem terhadap yield referensi (ideal). PR = Yf/Yr. Nilai bagus: 0.75–0.85. Mengukur efisiensi keseluruhan sistem PV.</div><div class="gloss-tag">PLTS · IEC 61724</div></div>
+      <div class="gloss-item"><div class="gloss-term">PVOUT</div><div class="gloss-def">Photovoltaic Power Output — energi yang bisa dihasilkan sistem PV per kWp kapasitas terpasang per tahun. Satuan: kWh/kWp/tahun.</div><div class="gloss-tag">PLTS · GSA</div></div>
+      <div class="gloss-item"><div class="gloss-term">Capacity Factor (CF)</div><div class="gloss-def">Rasio energi aktual yang dihasilkan terhadap energi maksimum teoretis jika beroperasi penuh 8.760 jam/tahun. CF = E_aktual/(P×8760).</div><div class="gloss-tag">Semua Teknologi</div></div>
+      <div class="gloss-item"><div class="gloss-term">Betz Limit</div><div class="gloss-def">Batas teoritis maksimum ekstraksi energi angin = 16/27 ≈ 59.3%. Tidak ada turbin yang bisa melebihi nilai ini berdasarkan hukum fisika.</div><div class="gloss-tag">PLTB</div></div>
+      <div class="gloss-item"><div class="gloss-term">Hellmann Exponent (α)</div><div class="gloss-def">Koefisien kekasaran permukaan untuk koreksi kecepatan angin terhadap ketinggian menggunakan hukum daya (power law). α laut=0.10, sawah=0.14, kota=0.33.</div><div class="gloss-tag">PLTB</div></div>
+      <div class="gloss-item"><div class="gloss-term">Cut-in Speed (v_ci)</div><div class="gloss-def">Kecepatan angin minimum untuk turbin mulai berputar dan menghasilkan listrik. Biasanya 2.5–4 m/s.</div><div class="gloss-tag">PLTB</div></div>
+      <div class="gloss-item"><div class="gloss-term">Rated Speed (v_rated)</div><div class="gloss-def">Kecepatan angin saat turbin mencapai daya nominal (P_rated). Di atas v_rated, pitch control menjaga daya konstan.</div><div class="gloss-tag">PLTB</div></div>
+      <div class="gloss-item"><div class="gloss-term">Cut-out Speed (v_co)</div><div class="gloss-def">Kecepatan angin maksimum — turbin dimatikan/diberhentikan otomatis untuk proteksi. Biasanya 20–28 m/s.</div><div class="gloss-tag">PLTB</div></div>
+      <div class="gloss-item"><div class="gloss-term">Siklus Rankine</div><div class="gloss-def">Siklus termodinamika dasar PLTU: Boiler (Q_in) → Turbin (W_out) → Kondenser (Q_reject) → Pompa (W_in) → kembali ke Boiler.</div><div class="gloss-tag">PLTU</div></div>
+      <div class="gloss-item"><div class="gloss-term">Siklus Brayton</div><div class="gloss-def">Siklus termodinamika PLTG: Kompresor → Ruang Bakar → Turbin Gas → Exhaust. Efisiensi ideal: η = 1 − 1/r_p^((γ-1)/γ).</div><div class="gloss-tag">PLTG</div></div>
+      <div class="gloss-item"><div class="gloss-term">HRSG</div><div class="gloss-def">Heat Recovery Steam Generator — alat penukar kalor yang memanfaatkan gas buang panas PLTG untuk menghasilkan uap dan menggerakkan turbin uap (dalam PLTGU).</div><div class="gloss-tag">PLTGU</div></div>
+      <div class="gloss-item"><div class="gloss-term">MPPT</div><div class="gloss-def">Maximum Power Point Tracker — algoritma/sirkuit dalam inverter PLTS yang secara terus-menerus mengoptimalkan titik operasi panel untuk daya maksimum.</div><div class="gloss-tag">PLTS</div></div>
+      <div class="gloss-item"><div class="gloss-term">Head (H) — PLTA</div><div class="gloss-def">Tinggi jatuh efektif air dari permukaan waduk ke turbin (meter). Bersama debit Q, menentukan daya yang bisa dihasilkan: P = ρgQH·η.</div><div class="gloss-tag">PLTA</div></div>
+      <div class="gloss-item"><div class="gloss-term">LCOE</div><div class="gloss-def">Levelized Cost of Energy — biaya rata-rata pembangkitan listrik per kWh selama umur proyek. Digunakan untuk membandingkan kelayakan ekonomi berbagai teknologi.</div><div class="gloss-tag">Ekonomi</div></div>
+      <div class="gloss-item"><div class="gloss-term">NPV (Net Present Value)</div><div class="gloss-def">Nilai kini bersih dari seluruh arus kas proyek. NPV > 0 berarti proyek layak secara ekonomi. NPV = −C₀ + Σ[CF_t/(1+i)^t].</div><div class="gloss-tag">Ekonomi</div></div>
+      <div class="gloss-item"><div class="gloss-term">Power Factor (PF / cos φ)</div><div class="gloss-def">Rasio daya aktif (P) terhadap daya semu (S). PF = cos φ = P/S. Standar PLN untuk industri: PF ≥ 0.85.</div><div class="gloss-tag">Sistem Grid</div></div>
+      <div class="gloss-item"><div class="gloss-term">EBT</div><div class="gloss-def">Energi Baru Terbarukan — sumber energi yang dapat diperbaharui secara alami dalam waktu yang relatif singkat. Meliputi PLTS, PLTB, PLTA, PLTP, PLTBm.</div><div class="gloss-tag">Umum</div></div>
+      <div class="gloss-item"><div class="gloss-term">NOCT</div><div class="gloss-def">Nominal Operating Cell Temperature — suhu panel surya saat beroperasi dalam kondisi standar (G=800 W/m², T_amb=20°C, v_angin=1 m/s). Digunakan untuk estimasi suhu operasi nyata.</div><div class="gloss-tag">PLTS</div></div>
+      <div class="gloss-item"><div class="gloss-term">ORC</div><div class="gloss-def">Organic Rankine Cycle — variasi siklus Rankine menggunakan fluida organik (bukan air/uap) yang mendidih pada suhu lebih rendah. Cocok untuk PLTP binary dan PLTS termal temperatur rendah.</div><div class="gloss-tag">PLTP</div></div>
+      <div class="gloss-item"><div class="gloss-term">Cp (Power Coefficient)</div><div class="gloss-def">Koefisien daya turbin angin — fraksi energi angin yang berhasil dikonversi menjadi energi mekanik. Cp_max (Betz) = 0.593. Turbin modern: Cp = 0.35–0.48.</div><div class="gloss-tag">PLTB</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end content -->
+</div><!-- end main -->
+
+<!-- FAB -->
+<div class="fab-group no-print">
+  <div style="position:relative">
+    <button class="fab fab-main" onclick="exportPDF()" title="Export PDF">
+      ⬇️
+    </button>
+  </div>
+  <div style="position:relative">
+    <button class="fab" style="background:var(--bg3);border:1px solid var(--border);color:var(--text)" onclick="window.print()">🖨️</button>
+  </div>
+  <div style="position:relative">
+    <button class="fab" style="background:var(--bg3);border:1px solid var(--border);color:var(--text)" onclick="toggleMode()">🌙</button>
+  </div>
+</div>
+
+<script>
+// ===================== NAV SCROLL =====================
+function scrollTo(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+// ===================== SIDEBAR TOGGLE =====================
+function toggleSidebar(){
+  const s=document.getElementById('sidebar');
+  s.style.transform=s.style.transform==='translateX(0px)'||s.style.transform===''?'translateX(-100%)':'translateX(0px)';
+}
+
+// ===================== DARK/LIGHT MODE =====================
+function toggleMode(){
+  document.body.classList.toggle('light-mode');
+  const btn=document.querySelectorAll('.btn-mode,.fab:last-child');
+  const isLight=document.body.classList.contains('light-mode');
+  document.querySelectorAll('.btn-mode').forEach(b=>b.textContent=isLight?'☀️':'🌙');
+}
+
+// ===================== CF CHART =====================
+window.addEventListener('DOMContentLoaded',()=>{
+  const ctx=document.getElementById('cfChart').getContext('2d');
+  const isDark=!document.body.classList.contains('light-mode');
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:['PLTA','PLTS','PLTU','PLTB','PLTP','PLTGU'],
+      datasets:[
+        {label:'Min CF (%)',data:[40,14,60,25,70,55],backgroundColor:'rgba(255,255,255,0.07)',borderRadius:4},
+        {label:'Maks CF (%)',data:[60,20,80,45,90,70],
+          backgroundColor:['rgba(0,229,255,0.5)','rgba(245,166,35,0.5)','rgba(255,71,87,0.5)','rgba(0,212,255,0.5)','rgba(255,150,60,0.5)','rgba(255,99,72,0.5)'],
+          borderRadius:4}
+      ]
+    },
+    options:{
+      responsive:true,indexAxis:'y',
+      plugins:{legend:{labels:{color:'rgba(230,237,243,0.6)',font:{size:11}}},tooltip:{backgroundColor:'rgba(10,20,40,0.95)',titleColor:'#e6edf3',bodyColor:'#b0c4e0'}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'rgba(230,237,243,0.5)'},min:0,max:100},
+        y:{grid:{display:false},ticks:{color:'rgba(230,237,243,0.6)',font:{size:12}}}
+      }
+    }
+  });
+});
+
+// ===================== EXPORT PDF =====================
+async function exportPDF(){
+  const btn=document.querySelector('.btn-export');
+  const origTxt=btn.innerHTML;
+  btn.innerHTML='⏳ Memproses...';
+  btn.disabled=true;
+  try{
+    const {jsPDF}=window.jspdf;
+    const el=document.getElementById('printArea');
+    const canvas=await html2canvas(el,{
+      scale:1.5,useCORS:true,logging:false,
+      backgroundColor:document.body.classList.contains('light-mode')?'#f0f4f8':'#0d1117'
+    });
+    const imgData=canvas.toDataURL('image/jpeg',0.92);
+    const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    const pdfW=pdf.internal.pageSize.getWidth();
+    const pdfH=pdf.internal.pageSize.getHeight();
+    const imgW=canvas.width;
+    const imgH=canvas.height;
+    const ratio=pdfW/imgW;
+    const totalH=imgH*ratio;
+    let posY=0;
+    let page=0;
+    while(posY<totalH){
+      if(page>0)pdf.addPage();
+      pdf.addImage(imgData,'JPEG',0,-posY,pdfW,totalH);
+      posY+=pdfH;
+      page++;
+    }
+    pdf.save('CheatSheet-Smt6-PembangkitListrik.pdf');
+  }catch(e){
+    alert('Export gagal. Coba gunakan tombol Print (Ctrl+P) dan pilih "Save as PDF"');
+    console.error(e);
+  }
+  btn.innerHTML=origTxt;
+  btn.disabled=false;
+}
+
+// ===================== WIND CURVE CHART =====================
+(function(){
+  const ctx2=document.getElementById('windCurveChart');
+  if(!ctx2)return;
+  const vci=3,vr=12,vco=25,Pr=2000;
+  const labels=[],data=[];
+  for(let v=0;v<=30;v+=0.5){
+    labels.push(v.toFixed(1));
+    let p=0;
+    if(v>=vci&&v<vr)p=Pr*Math.pow((v-vci)/(vr-vci),3);
+    else if(v>=vr&&v<vco)p=Pr;
+    data.push(Math.round(p));
+  }
+  new Chart(ctx2,{
+    type:'line',
+    data:{
+      labels,
+      datasets:[{label:'Daya Output (kW)',data,
+        borderColor:'rgba(0,212,255,0.8)',backgroundColor:'rgba(0,212,255,0.08)',
+        borderWidth:2.5,pointRadius:0,fill:true,tension:0.4}]
+    },
+    options:{
+      responsive:true,
+      plugins:{legend:{labels:{color:'rgba(230,237,243,0.6)',font:{size:11}}},
+        tooltip:{backgroundColor:'rgba(10,20,40,0.95)',titleColor:'#e6edf3',bodyColor:'#b0c4e0',
+          callbacks:{label:ctx=>`${ctx.parsed.y.toLocaleString()} kW`}}
+      },
+      scales:{
+        x:{title:{display:true,text:'Kecepatan Angin (m/s)',color:'rgba(230,237,243,0.5)'},
+          grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(230,237,243,0.5)',maxTicksLimit:12}},
+        y:{title:{display:true,text:'Daya (kW)',color:'rgba(230,237,243,0.5)'},
+          grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(230,237,243,0.5)'},
+          min:0,max:2400}
+      },
+      annotation:{}  
+    }
+  });
+})();
+
+// ===================== COPY FORMULA =====================
+function copyFormula(btn,text){
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✓ Copied';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2000);
+  }).catch(()=>{
+    btn.textContent='✗ Gagal';
+    setTimeout(()=>{btn.textContent='Copy';},2000);
+  });
+}
+
+// Auto-add copy buttons to all formula-main elements
+window.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.formula-main').forEach(el=>{
+    if(el.closest('.formula-block').querySelector('.copy-btn'))return;
+    const btn=document.createElement('button');
+    btn.className='copy-btn';
+    btn.textContent='Copy';
+    const formula=el.textContent.trim();
+    btn.onclick=function(){copyFormula(this,formula);};
+    el.closest('.formula-block').insertBefore(btn,el.closest('.formula-block').firstChild);
+  });
+});
+
+// ===================== ACTIVE NAV ON SCROLL =====================
+const sections=['intro','pltu','pltg','plta','plts','pltb','pltp','grid','econ','sc-plts','sc-pltb','sc-plta','sc-econ','quickref','compare','pltb-chart','cara-menulis','glossary'];
+window.addEventListener('scroll',()=>{
+  const scrollY=window.scrollY+100;
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    if(el.offsetTop<=scrollY&&el.offsetTop+el.offsetHeight>scrollY){
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+      const navItems=document.querySelectorAll('.nav-item');
+      navItems.forEach(n=>{
+        if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes(`'${id}'`))
+          n.classList.add('active');
+      });
+    }
+  });
+},{ passive:true });
+</script>
+</body>
+</html>
